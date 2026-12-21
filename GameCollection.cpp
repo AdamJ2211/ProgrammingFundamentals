@@ -3,6 +3,7 @@
 //
 #include "GameCollection.h"
 
+
 GameCollection::GameCollection() : nextID (1) {}
 //building a new game within the library
 int GameCollection::add(const Game& game) {
@@ -10,10 +11,10 @@ int GameCollection::add(const Game& game) {
     games.push_back(newGame);
 
     int usedID = nextID;
-    nextID++;
+    nextID++;//increased to move onto the next game in the collection
     return usedID;
 }
-std::vector<Game> GameCollection::getAll() {
+std::vector<Game> GameCollection::getAll() {//caller receives all of the games in the collection
     return games;
 }
 std::vector<Game>  GameCollection::search (const std::string& term) {
@@ -25,4 +26,28 @@ std::vector<Game>  GameCollection::search (const std::string& term) {
         }
     }
     return results;
+}
+
+//update the game details if the ID exists
+bool GameCollection::update(int id, const Game& details) {
+    for (Game& game : games) {//directly updates the game
+        if (game.getId() == id) {
+            game.setGenre(details.getGenre());
+            game.setYear(details.getYear());
+            game.setPlatform(details.getPlatform());
+            game.setTitle(details.getTitle());
+            return true;
+        }
+    }
+    return false;
+}
+//removes game with that ID
+bool GameCollection::remove(int id) {
+    for (size_t i = 0; i < games.size(); i++) {//go through position by position
+        if (games[i].getId() == id) {//is it this one?
+            games.erase(games.begin() + i);//remove it from the vector
+            return true;//deleted
+        }
+    }
+    return false;
 }
