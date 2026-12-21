@@ -13,3 +13,16 @@ int GameCollection::add(const Game& game) {
     nextID++;
     return usedID;
 }
+std::vector<Game> GameCollection::getAll() {
+    return games;
+}
+std::vector<Game>  GameCollection::search (const std::string& term) {
+    std::vector<Game> results; //empty the list
+
+    for (const Game& game : games) { //look at the games in turn
+        if (game.getTitle().find(term) != std::string::npos){ //does the title contain the word
+            results.push_back(game); //yes, keep it
+        }
+    }
+    return results;
+}
