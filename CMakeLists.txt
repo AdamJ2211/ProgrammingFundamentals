@@ -9,4 +9,6 @@ add_executable(ProgrammingFundamentals main.cpp
         GameCollection.h
         GameCollection.cpp
         InputValidator.cpp
-        InputValidator.h)
+        InputValidator.h
+        Menu.cpp
+        Menu.h)
