@@ -3,3 +3,36 @@
 //
 
 #include "InputValidator.h"
+#include <iostream>
+//This is used when a new game is entered. It also works for when the games are updated and searched for. When a user enters text into any text field, it will check to see if something has been inputted.
+//will not accept a blank answer
+std::string InputValidator::readText(const std::string& prompt) {
+    std::string input;
+    while (true) { //loops until a value returns
+        std::cout << prompt;
+        std::getline(std::cin, input);
+        if (!input.empty()) {
+            return input;
+        }
+        std::cout << "This can't be left blank\n";
+    }
+}
+//asks until a whole number in range is inputted
+int InputValidator::readInt(const std::string& prompt, int min, int max) {
+    int userNumber;
+    while (true) {
+        std::cout << prompt;
+        std::cin >> userNumber;
+        if (std::cin.fail()) {
+            std::cin.clear();
+            std::cin.ignore(1000, '\n');
+            std::cout << "Please enter an integer: ";
+        }else if (userNumber < min || userNumber > max) {
+            std::cin.ignore(1000, '\n');
+            std::cout << "The number must be between " << min << " and " << max << "\n";
+        }else {
+            std::cin.ignore(1000, '\n');
+            return userNumber;
+        }
+    }
+}
