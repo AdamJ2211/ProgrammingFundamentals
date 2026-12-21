@@ -5,4 +5,5 @@ set(CMAKE_CXX_STANDARD 20)
 
 add_executable(ProgrammingFundamentals main.cpp
         Game.cpp
-        Game.h)
+        Game.h
+        GameCollection.h)
