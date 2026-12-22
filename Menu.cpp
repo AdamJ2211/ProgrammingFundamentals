@@ -69,5 +69,12 @@ void Menu::searchGames() {//searching by title
         game.display();
     }
 }
-void Menu::removeGame() {}
+void Menu::removeGame() {//removes a game based off the ID the user enters. If an ID that does not exist is entered, the error message shows
+    int id = inputValidator.readInt("Enter an ID to remove: ", 1, 9999);
+    if (collection.remove(id)){
+        std::cout << "ID " << id << " removed" << '\n';
+    }else {
+        std::cout << "No game found with that ID\n";
+    }
+}
 void Menu::updateGame() {}
