@@ -56,6 +56,18 @@ void Menu::viewGames() {//for the user to see what games are in the collection
         game.display();
     }
 }
-void Menu::searchGames() {}
+void Menu::searchGames() {//searching by title
+    std::string name = inputValidator.readText("Enter name of game to search: ");
+    std::vector<Game> results = collection.search(name);
+
+    if (results.empty()) {
+        std::cout << "No games found\n";
+        return;//nothing to show
+    }
+
+    for (const Game& game : results) {
+        game.display();
+    }
+}
 void Menu::removeGame() {}
 void Menu::updateGame() {}
