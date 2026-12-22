@@ -1,5 +1,39 @@
 //
 // Created by Adam Jennings on 21/12/2026.
-//
-
+#include <iostream>
 #include "Menu.h"
+//User menu with options they can pick from 1-6
+void Menu::showMenu() {
+    std::cout << "\n--- Game Library ---\n";
+    std::cout << "1. Add a new Game\n";
+    std::cout << "2. View Games\n";
+    std::cout << "3. Search a Game\n";
+    std::cout << "4. Remove a Game\n";
+    std::cout << "5. Update a Game\n";
+    std::cout << "6. Exit\n";
+}
+//Keeping the menu open until they Exit
+void Menu::run() {
+    bool running = true;
+    while (running) {
+        showMenu();
+        int selection = inputValidator.readInt("Choose an option ", 1,6); //only select between 1 and 5
+        switch (selection) {
+            case 1: addGame(); break;
+                case 2: viewGames(); break;
+                case 3: searchGames(); break;
+                case 4: removeGame(); break;
+                case 5: updateGame(); break;
+            case 6:
+                std::cout << "Exiting\n";
+                running = false;
+                break;
+
+        }
+    }
+}
+void Menu::addGame() {}
+void Menu::viewGames() {}
+void Menu::searchGames() {}
+void Menu::removeGame() {}
+void Menu::updateGame() {}
