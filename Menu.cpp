@@ -32,8 +32,30 @@ void Menu::run() {
         }
     }
 }
-void Menu::addGame() {}
-void Menu::viewGames() {}
+void Menu::addGame() {//asking for each detail and storing the order, also keeping parameters sensible with the range 1970 and 2030
+    std::string title = inputValidator.readText("Title: ");
+    std::string platform = inputValidator.readText("Platform: ");
+    std::string genre = inputValidator.readText("Genre: ");
+    int year = inputValidator.readInt("Release year (1970-2030): ", 1970, 2030);
+
+    Game game(0, title, platform, genre, year);//0 is a placeholder for the ID, the collection replaces this
+    int gameId = collection.add(game);
+    std::cout << "Game added with ID " << gameId << '\n';
+
+}
+void Menu::viewGames() {//for the user to see what games are in the collection
+    std::vector<Game> allGames = collection.getAll();
+
+    if (allGames.empty()) {
+        std::cout << "No games in the collection yet.\n";
+        return; //if there is nothing present then you exit early
+
+    }
+
+    for (const Game& game : allGames) {
+        game.display();
+    }
+}
 void Menu::searchGames() {}
 void Menu::removeGame() {}
 void Menu::updateGame() {}
