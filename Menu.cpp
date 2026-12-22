@@ -77,4 +77,28 @@ void Menu::removeGame() {//removes a game based off the ID the user enters. If a
         std::cout << "No game found with that ID\n";
     }
 }
-void Menu::updateGame() {}
+void Menu::updateGame() {
+    int number = inputValidator.readInt("Enter the ID of the game to update: ", 1, 9999);
+    bool found = false;
+    for (const Game& game : collection.getAll()) {
+        if (game.getId() == number) {
+            found = true;
+            break;
+        }
+    }
+    if (!found) {
+        std::cout << "No game found\n";
+        return;
+    }
+    std::string title = inputValidator.readText("New title: ");
+    std::string genre = inputValidator.readText("New genre: ");
+    std::string platform = inputValidator.readText("New platform: ");
+    int year = inputValidator.readInt("New release year (1970-2030): ", 1970, 2030);
+
+    Game game(0, title, platform, genre, year);//0 is a placeholder for the ID, the collection replaces this
+    if (collection.update(number, game)) {
+        std::cout << "Game " << number << " updated\n";
+    } else {
+        std::cout << "No game found with that ID\n";
+    }
+}
