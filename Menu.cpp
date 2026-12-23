@@ -81,7 +81,7 @@ void Menu::searchGames() {
 }
 
 void Menu::removeGame() {
-    //removes a game based off the ID the user enters. If an ID that does not exist is entered, the error message shows
+    //removes a game based on the ID the user enters. If an ID that does not exist is entered, the error message shows
     int id = inputValidator.readInt("Enter an ID to remove: ", 1, 9999);
     if (collection.remove(id)) {
         std::cout << "ID " << id << " removed" << '\n';
@@ -92,10 +92,10 @@ void Menu::removeGame() {
 
 void Menu::updateGame() {
     //changes the game details if the ID exists
-    int number = inputValidator.readInt("Enter the ID of the game to update: ", 1, 9999);
+    int id = inputValidator.readInt("Enter the ID of the game to update: ", 1, 9999);
     bool found = false; //checks the ID exists before asking for new details (usability fix)
     for (const Game &game: collection.getAll()) {
-        if (game.getId() == number) {
+        if (game.getId() == id) {
             found = true;
             break;
         }
@@ -111,9 +111,9 @@ void Menu::updateGame() {
     int year = inputValidator.readInt("New release year (1970-2030): ", 1970, 2030);
 
     Game game(0, title, platform, genre, year); //0 is a placeholder for the ID, the collection replaces this
-    if (collection.update(number, game)) {
+    if (collection.update(id, game)) {
         //update returns true if the game was changed
-        std::cout << "Game " << number << " updated\n";
+        std::cout << "Game " << id << " updated\n";
     } else {
         std::cout << "No game found with that ID\n";
     }
