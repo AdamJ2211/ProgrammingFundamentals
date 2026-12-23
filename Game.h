@@ -6,7 +6,8 @@
 #define PROGRAMMINGFUNDAMENTALS_GAME_H
 //provides access to standard string library
 #include <string>
-//represents an individual record for Game
+
+//represents an individual record for Game in the collection - private data so it can only be accessed through getters and setters (encapsulation)
 class Game {
 private:
     int id;
@@ -14,27 +15,32 @@ private:
     std::string platform;
     std::string genre;
     int year;
+
 public:
-    //constructing the "Game"
+    //constructor method creating the game, with the details passed in
     Game(int id, std::string title, std::string platform, std::string genre, int year);
+
     //getter methods
     int getId() const;
+
     std::string getTitle() const;
+
     std::string getPlatform() const;
+
     std::string getGenre() const;
+
     int getYear() const;
 
-    //setter methods - changing the  values
+    //setter methods - changing the values, no setId as it is assigned by the GameCollection
     void setTitle(std::string title);
+
     void setPlatform(std::string platform);
+
     void setGenre(std::string genre);
+
     void setYear(int year);
 
-    //setting up the display method
-
+    //setting up the display method to print the game on one line
     void display() const;
-
 };
-
-
 #endif //PROGRAMMINGFUNDAMENTALS_GAME_H
